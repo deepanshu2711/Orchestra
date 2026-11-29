@@ -25,9 +25,7 @@ def fold(events,state:dict | None = None) -> dict:
     return state
 
 
-#TODO:
-def state_at():
-    '''
-    get state at particular event
-    '''
-    return
+def state_at(store, run_id: str, seq: int | None = None) -> dict:
+    base_seq, base = store.latest_checkpoint(run_id, upto=seq)
+    return fold(store.load(run_id, after=base_seq, upto=seq), base)
+
